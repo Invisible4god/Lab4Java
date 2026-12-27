@@ -368,11 +368,10 @@ public class Lab4 {
         List<Box<? extends Number>> boxes = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             Box<Double> numBox = new Box<>();
-            numBox.put(readDouble("Число #" + (i + 1) + ": "));
+            numBox.put(readDouble("Число №" + (i + 1) + ": "));
             boxes.add(numBox);
         }
         NumberBoxHolder holder = new NumberBoxHolder(boxes);
-        System.out.println(holder);
         System.out.println("Максимум: " + NumberBoxHolder.maxFromBoxes(holder.getBoxes()));
 
         //3.1 Функция
