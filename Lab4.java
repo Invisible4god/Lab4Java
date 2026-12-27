@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 public class Lab4 {
     private static final Scanner sc = new Scanner(System.in);
 
-    // 1.3 Обобщённый интерфейс сравнения ("Сравнимое")
+    //1.3 Обобщённый интерфейс сравнения
     public interface ComparableEntity<T> {
         int compare(T other);
     }
@@ -38,7 +38,7 @@ public class Lab4 {
         }
     }
 
-    // 1.1 Обобщённая коробка
+    //1.1 Обобщённая коробка
     public static class Box<T> {
         private T value;
 
@@ -90,7 +90,7 @@ public class Lab4 {
         }
     }
 
-    // 2.2 Поиск максимума из коробок
+    //2.2 Поиск максимума из коробок
     public static class NumberBoxHolder {
         private final List<Box<? extends Number>> boxes;
 
@@ -141,7 +141,7 @@ public class Lab4 {
         }
     }
 
-    // 3.1 Функция
+    //3.1 Функция
     public static <T, P> List<P> map(List<T> source, Function<? super T, ? extends P> op) {
         List<P> out = new ArrayList<>();
         if (source == null || source.isEmpty()) return out;
@@ -163,7 +163,7 @@ public class Lab4 {
         return out;
     }
 
-    // 3.3 Сокращение (безопасно для пустого списка)
+    //3.3 Сокращение (безопасно для пустого списка)
     public static <T> T reduce(List<T> source, BinaryOperator<T> op, Supplier<? extends T> fallback) {
         Objects.requireNonNull(op, "Оператор не может быть null");
         Objects.requireNonNull(fallback, "Fallback не может быть null");
@@ -177,7 +177,7 @@ public class Lab4 {
         return acc != null ? acc : fallback.get();
     }
 
-    // 3.4 Коллекционирование
+    //3.4 Коллекционирование
     public static <T, P> P collect(List<T> source, Supplier<P> factory, BiConsumer<P, T> acc) {
         P target = factory.get();
         if (source == null) return target;
@@ -187,7 +187,7 @@ public class Lab4 {
         return target;
     }
 
-    // Вспомогательный метод для 1.1: передача коробки и извлечение значения
+    //Вспомогательные методы
     private static <T> T extract(Box<T> box) {
         return box.take();
     }
@@ -341,7 +341,7 @@ public class Lab4 {
         return nested;
     }
 
-    // Точка входа со всеми демонстрациями
+    //main
     public static void main(String[] args) {
         System.out.println("=== Лабораторная работа №4 (Вариант 4) ===");
 
@@ -356,14 +356,14 @@ public class Lab4 {
         }
         System.out.println("Извлечено: " + extract(box) + ", после извлечения: " + box);
 
-        // 1.3 Сравнимое
+        //1.3 Сравнимое
         System.out.println("\n1.3 Сравнимое");
         ComparableEntity<ComparableNumber> a = new ComparableNumber(readInt("Первое число: "));
         ComparableNumber b = new ComparableNumber(readInt("Второе число: "));
         int cmp = a.compare(b);
         System.out.println("Результат compare(" + b + "): " + cmp);
 
-        // 2.2 Максимум из коробок
+        //2.2 Максимум из коробок
         System.out.println("\n2.2 Максимум из коробок");
         int n = readPositiveInt("Сколько коробок создать: ");
         List<Box<? extends Number>> boxes = new ArrayList<>();
@@ -376,7 +376,7 @@ public class Lab4 {
         System.out.println(holder);
         System.out.println("Максимум: " + NumberBoxHolder.maxFromBoxes(holder.getBoxes()));
 
-        // 3.1 Функция
+        //3.1 Функция
         System.out.println("\n3.1 Функция");
         List<String> mapWords = readStringList("Введите строки для подсчёта длины: ");
         System.out.println("Длины строк: " + map(mapWords, String::length));
@@ -393,7 +393,7 @@ public class Lab4 {
             return max;
         }));
 
-        // 3.2 Фильтр
+        //3.2 Фильтр
         System.out.println("\n3.2 Фильтр");
         List<String> filterWords = readStringList("Введите строки (фильтр: длина >= 3): ");
         System.out.println("Строки длиной >= 3: " + filter(filterWords, s -> s.length() >= 3));
@@ -410,7 +410,7 @@ public class Lab4 {
         });
         System.out.println("Массивов без положительных чисел: " + filtered.size());
 
-        // 3.3 Сокращение
+        //3.3 Сокращение
         System.out.println("\n3.3 Сокращение");
         List<String> reduceWords = readOptionalStringList("Введите строки для конкатенации (Enter - пустой список): ");
         System.out.println("Склейка строк: '" + reduce(reduceWords, (s1, s2) -> s1 + s2, () -> "") + "'");
@@ -422,7 +422,7 @@ public class Lab4 {
         List<Integer> sizes = map(nested, List::size);
         System.out.println("Суммарное число элементов: " + reduce(sizes, Integer::sum, () -> 0));
 
-        // 3.4 Коллекционирование
+        //3.4 Коллекционирование
         System.out.println("\n3.4 Коллекционирование");
         List<Integer> collectNums = readIntList("Введите целые числа для разделения на +/-: ", false);
         List<List<Integer>> split = collect(
