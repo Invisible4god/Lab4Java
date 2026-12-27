@@ -192,7 +192,6 @@ public class Lab4 {
         return box.take();
     }
 
-    // Проверка и чтение ввода с клавиатуры
     private static String readNonEmptyString(String prompt) {
         while (true) {
             System.out.print(prompt);
