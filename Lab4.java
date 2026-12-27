@@ -163,7 +163,7 @@ public class Lab4 {
         return out;
     }
 
-    //3.3 Сокращение (безопасно для пустого списка)
+    //3.3 Сокращение 
     public static <T> T reduce(List<T> source, BinaryOperator<T> op, Supplier<? extends T> fallback) {
         Objects.requireNonNull(op, "Оператор не может быть null");
         Objects.requireNonNull(fallback, "Fallback не может быть null");
