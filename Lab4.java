@@ -406,7 +406,7 @@ public class Lab4 {
             }
             return true;
         });
-        System.out.println("Массивов без положительных чисел: " + filtered.size());
+       System.out.println("Массивы без положительных чисел: " + map(filtered, Arrays::toString));
 
         //3.3 Сокращение
         System.out.println("\n3.3 Сокращение");
