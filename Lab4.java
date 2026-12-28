@@ -317,7 +317,7 @@ public class Lab4 {
         List<int[]> arrays = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             while (true) {
-                List<Integer> nums = readIntList("Массив #" + (i + 1) + " (целые числа через пробел/запятую): ", false);
+                List<Integer> nums = readIntList("Массив №" + (i + 1) + " (целые числа через пробел/запятую): ", false);
                 if (!nums.isEmpty()) {
                     int[] arr = new int[nums.size()];
                     for (int j = 0; j < nums.size(); j++) {
@@ -335,7 +335,7 @@ public class Lab4 {
         int count = readPositiveInt("Количество вложенных списков: ");
         List<List<Integer>> nested = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            nested.add(readIntList("Список #" + (i + 1) + " (Enter - пустой): ", true));
+            nested.add(readIntList("Список №" + (i + 1) + " (Enter - пустой): ", true));
         }
         return nested;
     }
